@@ -140,8 +140,12 @@ apostrophe for spreadsheet safety.
 differs only in letter case, spaces, dashes, slashes or dots, such as `INV-001`
 and `inv 001`. The reason names a similar row and states whether amount and
 currency match. Similar rows use separate `S0001` groups; exact matches keep their
-own status and `G0001` group. Supplier IDs must still match exactly. This is a
-prompt for review, not a duplicate finding: different references such as `1-11`
+own status and `G0001` group. When two or more exact groups have similar references
+for the same supplier, each group's reason also identifies up to five other
+groups and the number of additional related groups, when present. These are
+review hints only; they do not merge groups or change statuses or counts.
+Supplier IDs must still match exactly. This is a prompt for review, not a
+duplicate finding: different references such as `1-11`
 and `11-1` can be flagged. Differences in zeroes, such as `INV-1` and `INV-001`,
 are not detected.
 

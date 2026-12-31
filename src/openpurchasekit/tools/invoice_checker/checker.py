@@ -16,6 +16,7 @@ Status = Literal[
     "clear", "possible_duplicate", "identity_conflict", "similar_reference", "invalid"
 ]
 _MAX_TEXT = 200
+_RELATED_GROUP_LIMIT = 5
 
 
 @dataclass(frozen=True)
@@ -161,8 +162,36 @@ def _similar_finding(
     return replace(item, group=group, status="similar_reference", reason=reason)
 
 
+def _note_related_groups(findings: list[Finding], indices: list[int]) -> None:
+    """Append review hints to exact groups whose references are similar."""
+    groups = list(
+        dict.fromkeys(
+            findings[index].group for index in indices if findings[index].group
+        )
+    )
+    if len(groups) < 2:
+        return
+
+    # The group IDs follow first occurrence in the input. Use a fixed prefix
+    # to bound work and report-cell length even if a bucket has many groups.
+    examples = groups[: _RELATED_GROUP_LIMIT + 1]
+    notes = {}
+    for group in groups:
+        peers = [peer for peer in examples if peer != group][:_RELATED_GROUP_LIMIT]
+        remaining = len(groups) - 1 - len(peers)
+        suffix = f" (and {remaining} more)" if remaining else ""
+        notes[group] = (
+            f" Other groups with similar references: {', '.join(peers)}{suffix}. "
+            "Review together."
+        )
+    for index in indices:
+        item = findings[index]
+        if item.group in notes:
+            findings[index] = replace(item, reason=item.reason + notes[item.group])
+
+
 def _mark_similar(findings: list[Finding]) -> None:
-    """Flag remaining clear rows whose reference differs only in formatting.
+    """Flag clear rows and add review hints to related exact groups.
 
     Exact matches must be classified first; their status and group never change.
     """
@@ -173,6 +202,7 @@ def _mark_similar(findings: list[Finding]) -> None:
             buckets[(finding.supplier_id, key)].append(index)
     number = 0
     for indices in buckets.values():
+        _note_related_groups(findings, indices)
         # A clear row is the only one with its exact spelling, so any other row
         # in the same bucket is a differently formatted reference.
         clear = [index for index in indices if findings[index].status == "clear"]

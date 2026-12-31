@@ -1,6 +1,6 @@
 # OpenPurchaseKit
 
-**Version:** 0.2.0 (development)
+**Version:** 0.3.0 (development)
 
 Open-source, local-first tools for procurement professionals. Analyze and check
 procurement exports without transferring business data to an online service or
@@ -25,11 +25,12 @@ professionals are welcome.
 
 ## Latest Updates
 
-### Related invoice groups (unreleased)
+### Related invoice groups and PyPI release (v0.3.0, development)
 
 - When two or more exact groups from the same supplier have similar references, each
   group's reason now names the related groups: up to five, then the number of any
   others (#8). Statuses, groups and counts are unchanged.
+- First release on PyPI: install with `pip install openpurchasekit`.
 
 Thanks to [@DushsK](https://github.com/DushsK) for contributing #8.
 
@@ -60,8 +61,24 @@ Thanks to [@yashdagar56](https://github.com/yashdagar56) for contributing #6 and
 
 ## Installation / Getting Started
 
-Requires Python 3.12 or newer and an environment where dependencies can be
-installed. From the repository root, on PowerShell 7:
+Requires Python 3.12 or newer.
+
+```console
+pip install openpurchasekit
+```
+
+Check a file of invoices and write a review report:
+
+```console
+openpurchasekit check-invoices invoices.csv --output review.xlsx
+```
+
+`invoices.csv` is your own export, in the format shown under "Expected input", or the
+[sample file](https://github.com/mohamednabel91/openpurchasekit/blob/main/examples/invoices.csv).
+
+### Development setup
+
+From the repository root, on PowerShell 7:
 
 ```powershell
 .\setup_env.ps1
@@ -189,13 +206,16 @@ and every push to `main`.
 
 ## Contributing
 
-Start with [CONTRIBUTING.md](CONTRIBUTING.md). For future tools, see the
-[roadmap](docs/roadmap.md). Never submit real procurement records or credentials.
+Start with
+[CONTRIBUTING.md](https://github.com/mohamednabel91/openpurchasekit/blob/main/CONTRIBUTING.md).
+For future tools, see the
+[roadmap](https://github.com/mohamednabel91/openpurchasekit/blob/main/docs/roadmap.md).
+Never submit real procurement records or credentials.
 
 ## Version History
 
-- Unreleased — reasons for exact groups now name related groups with similar
-  references (#8).
+- v0.3.0 (development) — reasons for exact groups now name related groups with
+  similar references (#8); first release on PyPI.
 - v0.2.0 (development) — slashes and dots in similar references, optional comma
   grouping for amounts, and a clearer reason for grouped amounts.
 - v0.1.1 (development) — installation and CI configuration only; no change in tool
@@ -204,7 +224,7 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md). For future tools, see the
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](https://github.com/mohamednabel91/openpurchasekit/blob/main/LICENSE).
 
 ## Author
 
